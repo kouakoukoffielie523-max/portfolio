@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" preserveAspectRatio="none">
+<defs>
+  <radialGradient id="mist"><stop stop-color="#fff" stop-opacity=".92"/><stop offset=".5" stop-color="#effaff" stop-opacity=".65"/><stop offset="1" stop-color="#d8f2ff" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<g fill="url(#mist)" filter="url(#soft)">
+  <ellipse cx="230" cy="270" rx="230" ry="45"/>
+  <ellipse cx="160" cy="247" rx="92" ry="44"/>
+  <ellipse cx="260" cy="235" rx="112" ry="53"/>
+  <ellipse cx="375" cy="264" rx="100" ry="38"/>
+  <ellipse cx="1040" cy="345" rx="300" ry="55"/>
+  <ellipse cx="965" cy="315" rx="110" ry="53"/>
+  <ellipse cx="1090" cy="307" rx="125" ry="65"/>
+  <ellipse cx="1210" cy="335" rx="110" ry="42"/>
+</g>
+<g fill="none" stroke="#f3fbff" stroke-linecap="round" opacity=".32" filter="url(#soft)">
+  <path d="M10 130 Q210 90 420 120 T810 110" stroke-width="9"/>
+  <path d="M610 430 Q820 400 1010 420 T1410 395" stroke-width="12"/>
+</g>
+</svg>

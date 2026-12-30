@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#17253d"/><stop offset="1" stop-color="#456a8b"/></linearGradient>
+<linearGradient id="accent" x2=".9" y2="1"><stop stop-color="#b8d9ef"/><stop offset="1" stop-color="#efc8a3"/></linearGradient>
+<radialGradient id="orb" cx=".3" cy=".22" r=".8"><stop stop-color="#fff"/><stop offset=".18" stop-color="#efc8a3"/><stop offset=".52" stop-color="#b8d9ef"/><stop offset=".78" stop-color="#456a8b"/><stop offset="1" stop-color="#17253d"/></radialGradient>
+<filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.6"><feGaussianBlur stdDeviation="12"/></filter>
+</defs><rect width="640" height="420" fill="url(#bg)"/><rect x="45" y="43" width="550" height="345" rx="15" fill="#000" opacity=".4" filter="url(#shadow)"/>
+<rect x="36" y="28" width="568" height="354" rx="15" fill="#f5eee9"/>
+<rect x="36" y="28" width="568" height="32" rx="15" fill="#17253d"/><path d="M36 48h568v12H36" fill="#17253d"/>
+<g fill="#fff" font-family="Arial,sans-serif"><text x="55" y="49" font-size="12" font-weight="bold" letter-spacing="1">ATLAS COMMERCE</text><text x="463" y="49" font-size="9">Collection</text></g>
+<rect x="324" y="76" width="260" height="224" rx="9" fill="url(#bg)"/>
+<g transform="translate(453 185) rotate(-30)"><ellipse rx="76" ry="91" fill="url(#orb)"/><ellipse rx="35" ry="88" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3"/></g>
+<g fill="#17253d" font-family="Arial,sans-serif"><text x="58" y="135" font-size="29" font-weight="bold">Nouvelle</text><text x="58" y="170" font-size="29" font-weight="bold">collection</text><text x="59" y="198" font-size="11" opacity=".7">Une experience digitale</text></g>
+<rect x="58" y="222" width="98" height="27" rx="14" fill="#17253d"/><path d="M77 235h58" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<rect x="58" y="315" width="117" height="43" rx="6" fill="#b8d9ef" opacity="0.45"/><rect x="190" y="315" width="117" height="43" rx="6" fill="#b8d9ef" opacity="0.5700000000000001"/><rect x="322" y="315" width="117" height="43" rx="6" fill="#b8d9ef" opacity="0.69"/><rect x="454" y="315" width="117" height="43" rx="6" fill="#b8d9ef" opacity="0.81"/></svg>

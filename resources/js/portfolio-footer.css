@@ -1,0 +1,46 @@
+.portfolio-footer {
+  box-sizing: border-box; padding: clamp(38px, 5vw, 80px) clamp(22px, 8vw, 128px) 24px;
+  background: #09182b; color: #fff; font-family: "Instrument Sans", "Segoe UI", Arial, sans-serif;
+}
+.portfolio-footer__main { display: flex; justify-content: space-between; gap: 32px; align-items: flex-start; }
+.portfolio-footer__name {
+  margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.6rem); font-weight: 600;
+  line-height: 1.15; letter-spacing: -.045em;
+}
+.portfolio-footer__role { margin: 10px 0 0; color: #a8c3df; line-height: 1.5; }
+.portfolio-footer__nav { display: flex; flex-wrap: wrap; gap: 12px 24px; padding-top: 6px; }
+.portfolio-footer a { color: #d8e8f8; text-decoration: none; transition: color .2s ease; }
+.portfolio-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.portfolio-footer a:focus-visible { outline: 2px solid #9ed6ff; outline-offset: 4px; }
+.portfolio-footer__bottom {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  border-top: 1px solid #ffffff24; margin-top: clamp(32px, 5vw, 72px); padding-top: 20px;
+}
+.portfolio-footer__bottom p { margin: 0; color: #a8c3df; font-size: .9rem; }
+.portfolio-footer__top { border: 1px solid #ffffff40; border-radius: 999px; padding: 9px 15px; font-size: .9rem; }
+@media (max-width: 760px) {
+  .portfolio-footer__main { flex-direction: column; gap: 22px; }
+  .portfolio-footer__bottom { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .portfolio-footer a { transition: none; } }
+
+
+/* Bouton de retour en haut */
+.portfolio-footer__bottom { margin-top: 0; padding-top: 0; border-top: 0; }
+.portfolio-footer a.portfolio-footer__top {
+  display: inline-flex; align-items: center; gap: 9px; padding: 11px 17px;
+  background: #163759; border: 1px solid #4376a7; border-radius: 999px;
+  color: #eef8ff; font-weight: 600; font-size: .9rem; line-height: 1.2;
+  text-decoration: none; box-shadow: 0 5px 16px #0003;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.portfolio-footer__top svg { width: 17px; height: 17px; transition: transform .2s ease; }
+.portfolio-footer a.portfolio-footer__top:hover {
+  background: #205487; border-color: #87c4ff; transform: translateY(-2px); text-decoration: none;
+}
+.portfolio-footer__top:hover svg { transform: translateY(-2px); }
+.portfolio-footer a.portfolio-footer__top:focus-visible { outline: 2px solid #9ed6ff; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-footer a.portfolio-footer__top, .portfolio-footer__top svg { transition: none; }
+  .portfolio-footer a.portfolio-footer__top:hover, .portfolio-footer__top:hover svg { transform: none; }
+}

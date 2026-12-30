@@ -1,0 +1,28 @@
+.about-lanyard { position: relative; width: 100%; height: clamp(420px, 40vw, 600px); margin-top: 22px; }
+.about-lanyard > .lanyard { position: absolute; inset: 0; }
+.about-lanyard__fallback { position: absolute; top: 14%; left: 22%; width: 56%; height: 74%; object-fit: cover; border-radius: 18px; }
+.about-lanyard[data-ready] .about-lanyard__fallback { display: none; }
+@media (max-width: 760px) {
+  .about-lanyard { height: 420px; margin-top: 12px; }
+}
+/* Disposition du titre, du badge et du texte */
+#apropos .about-layout {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(36px, 7vw, 110px);
+  row-gap: 12px;
+}
+#apropos .about-heading { grid-column: 1; grid-row: 1; }
+#apropos .about-content { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+#apropos [data-about-lanyard] {
+  grid-column: 1; grid-row: 2; width: 100%; max-width: 420px; justify-self: center; align-self: start;
+}
+#apropos .about-lanyard { height: clamp(340px, 34vw, 470px); margin-top: 0; }
+@media (max-width: 760px) {
+  #apropos .about-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 24px; }
+  #apropos .about-heading, #apropos .about-content, #apropos [data-about-lanyard] {
+    grid-column: 1; grid-row: auto;
+  }
+  #apropos [data-about-lanyard] { max-width: 360px; }
+  #apropos .about-lanyard { height: clamp(320px, 95vw, 420px); }
+}

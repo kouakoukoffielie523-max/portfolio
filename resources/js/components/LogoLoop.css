@@ -1,0 +1,164 @@
+.logoloop {
+  --logoloop-gap: 32px;
+  --logoloop-logoHeight: 28px;
+  --logoloop-pad: 0px;
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  padding-top: var(--logoloop-pad);
+  padding-bottom: var(--logoloop-pad);
+  -webkit-tap-highlight-color: transparent;
+}
+.logoloop--vertical { display: inline-block; height: 100%; padding: 0 var(--logoloop-pad); }
+.logoloop[data-draggable] { cursor: grab; touch-action: pan-y pinch-zoom; }
+.logoloop--vertical[data-draggable] { touch-action: pan-x pinch-zoom; }
+.logoloop[data-dragging], .logoloop[data-dragging] * { cursor: grabbing; }
+.logoloop__track {
+  position: relative; z-index: 0; display: flex; width: max-content;
+  will-change: transform; user-select: none; -webkit-user-select: none;
+}
+.logoloop--vertical .logoloop__track { flex-direction: column; width: 100%; height: max-content; }
+.logoloop__list { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+.logoloop--vertical .logoloop__list { flex-direction: column; }
+.logoloop__item {
+  position: relative; flex: 0 0 auto; margin-right: var(--logoloop-gap);
+  font-size: var(--logoloop-logoHeight); line-height: 1;
+}
+.logoloop--vertical .logoloop__item { margin-right: 0; margin-bottom: var(--logoloop-gap); }
+.logoloop[data-intro] .logoloop__item { opacity: 0; }
+.logoloop__content {
+  display: inline-flex; align-items: center; gap: calc(var(--logoloop-logoHeight) * .3);
+  border-radius: 4px; color: inherit; text-decoration: none;
+  transition: opacity .35s ease, filter .35s ease, color .35s ease;
+}
+.logoloop[data-labels='below'] .logoloop__content { flex-direction: column; gap: calc(var(--logoloop-logoHeight) * .22); }
+.logoloop__content:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.logoloop__node { display: inline-flex; align-items: center; }
+.logoloop__item img {
+  display: block; width: auto; height: var(--logoloop-logoHeight); object-fit: contain;
+  image-rendering: -webkit-optimize-contrast; -webkit-user-drag: none; pointer-events: none;
+}
+.logoloop__node, .logoloop__item img { transition: transform .3s cubic-bezier(.4,0,.2,1); }
+.logoloop--scale-hover .logoloop__item:hover img,
+.logoloop--scale-hover .logoloop__item:hover .logoloop__node { transform: scale(1.2); }
+.logoloop__label { font-size: max(12px, calc(var(--logoloop-logoHeight) * .5)); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+.logoloop[data-labels='below'] .logoloop__label { font-size: max(11px, calc(var(--logoloop-logoHeight) * .26)); font-weight: 500; letter-spacing: 0; opacity: .72; }
+.logoloop__tip {
+  position: absolute; top: 100%; left: 50%; margin-top: calc(var(--logoloop-logoHeight) * .2);
+  font-size: max(11px, calc(var(--logoloop-logoHeight) * .26)); font-weight: 500; line-height: 1.2;
+  white-space: nowrap; opacity: 0; translate: -50% 4px; pointer-events: none;
+  transition: opacity .25s ease, translate .25s ease;
+}
+.logoloop--vertical .logoloop__tip { top: 50%; left: 100%; margin-top: 0; margin-left: calc(var(--logoloop-logoHeight) * .25); translate: 4px -50%; }
+.logoloop__item:hover .logoloop__tip, .logoloop__item:focus-within .logoloop__tip,
+.logoloop__item[data-active] .logoloop__tip { opacity: .8; translate: -50% 0; }
+.logoloop--vertical .logoloop__item:hover .logoloop__tip,
+.logoloop--vertical .logoloop__item:focus-within .logoloop__tip,
+.logoloop--vertical .logoloop__item[data-active] .logoloop__tip { translate: 0 -50%; }
+.logoloop[data-muted] .logoloop__content { filter: grayscale(var(--logoloop-gray, 1)); opacity: var(--logoloop-dim, .5); }
+.logoloop[data-muted] .logoloop__item:hover .logoloop__content,
+.logoloop[data-muted] .logoloop__item:focus-within .logoloop__content,
+.logoloop[data-muted] .logoloop__item[data-active] .logoloop__content { filter: none; opacity: 1; }
+.logoloop__item[data-color]:hover .logoloop__content,
+.logoloop__item[data-color]:focus-within .logoloop__content,
+.logoloop__item[data-color][data-active] .logoloop__content { color: var(--logoloop-item-color); }
+.logoloop:not([data-muted]) .logoloop__item:not([data-color]) a.logoloop__content:hover { opacity: .8; }
+@media (prefers-reduced-motion: reduce) {
+  .logoloop__content, .logoloop__node, .logoloop__item img, .logoloop__tip { transition: none; }
+}
+.skills-loop-wrap { margin: 28px 0 36px; color: #253b52; }
+.skills-loop-wrap__controls { display: flex; justify-content: flex-end; margin-top: 8px; }
+.skills-loop-wrap__controls button {
+  font: 500 12px/1.3 "Segoe UI", Arial, sans-serif; color: inherit; background: transparent;
+  border: 1px solid currentColor; border-radius: 20px; padding: 5px 12px; cursor: pointer;
+}
+.skills-loop-wrap__controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .skills-loop-wrap__controls { display: none; } }
+
+/* Boucle des compétences */
+.skills-loop-wrap {
+  background: #000;
+  color: #fff;
+  padding: 24px 16px;
+  border-radius: 16px;
+}
+.skills-loop-wrap .logoloop { color: #fff; }
+.skills-loop-wrap .logoloop__item[data-color]:hover .logoloop__content,
+.skills-loop-wrap .logoloop__item[data-color]:focus-within .logoloop__content,
+.skills-loop-wrap .logoloop__item[data-color][data-active] .logoloop__content { color: #fff; }
+
+/* Section Mes compétences */
+#competences {
+  box-sizing: border-box;
+  background: #000;
+  color: #fff;
+  padding: clamp(48px, 7vw, 110px) clamp(22px, 8vw, 128px);
+  font-family: "Instrument Sans", "Segoe UI", Arial, sans-serif;
+}
+#competences > h2 {
+  color: #fff;
+  font-size: clamp(2.2rem, 5vw, 5rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  margin: 0 0 24px;
+}
+#competences .skills-loop-wrap {
+  background: transparent;
+  padding: 12px 0;
+  border-radius: 0;
+  margin: 24px 0 36px;
+}
+@media (max-width: 760px) {
+  #competences { padding: 44px 22px; }
+
+}
+
+/* Fond clair et couleurs des logos */
+#competences {
+  background: #fff;
+  color: #15263a;
+}
+#competences > h2 { color: #15263a; }
+#competences .skills-loop-wrap { background: #fff; color: #15263a; }
+#competences .logoloop { color: #15263a; }
+#competences .logoloop__item[data-color] .logoloop__content {
+  color: var(--logoloop-item-color, #15263a);
+}
+
+/* Typographie de la section compétences */
+#competences {
+  font-family: "Instrument Sans", "Segoe UI", Arial, sans-serif;
+  padding: clamp(56px, 8vw, 120px) clamp(22px, 8vw, 128px);
+}
+#competences .skills-heading {
+  max-width: 760px;
+}
+#competences .skills-heading h2 {
+  margin: 0;
+  color: #15263a;
+  font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.06em;
+}
+#competences .skills-heading p {
+  margin: 18px 0 0;
+  max-width: 54ch;
+  color: #465a71;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: -.012em;
+}
+#competences .skills-loop-wrap {
+  margin: clamp(30px, 4vw, 60px) 0 0;
+  padding: 22px 0;
+  border-top: 1px solid #dfe5ec;
+  border-bottom: 1px solid #dfe5ec;
+}
+@media (max-width: 760px) {
+  #competences { padding: 48px 22px; }
+  #competences .skills-heading p { margin-top: 12px; }
+  #competences .skills-loop-wrap { padding: 16px 0; }
+}

@@ -1,0 +1,72 @@
+/* Nuages et lumière du ciel */
+#accueil.hero-crystal { overflow: hidden; }
+#accueil .hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-atmosphere__clouds, .hero-atmosphere__light {
+  position: absolute;
+  pointer-events: none;
+}
+.hero-atmosphere__clouds {
+  inset: -5% -25%;
+  background: url('../images/nuages-mobiles.svg') center / 100% 100% no-repeat;
+  opacity: .52;
+  animation: sky-cloud-drift 55s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.hero-atmosphere__clouds--far {
+  inset: -12% -35% 20%;
+  opacity: .25;
+  animation-duration: 80s;
+  animation-direction: alternate-reverse;
+}
+.hero-atmosphere__light {
+  inset: -25%;
+  background: radial-gradient(ellipse at 75% 25%, rgba(255,255,240,.27), transparent 38%);
+  animation: sky-light-drift 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+@keyframes sky-cloud-drift {
+  from { transform: translate3d(-6%, 0, 0); }
+  to { transform: translate3d(6%, 2%, 0); }
+}
+@keyframes sky-light-drift {
+  from { transform: translate3d(-3%, 0, 0); opacity: .65; }
+  to { transform: translate3d(3%, 2%, 0); opacity: 1; }
+}
+#accueil.sky-paused .hero-atmosphere * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  #accueil .hero-atmosphere * { animation: none; will-change: auto; }
+}
+
+#accueil.hero-crystal.gloss-loading::after { z-index: -1; }
+
+
+/* Réaction du ciel au pointeur */
+#accueil .hero-atmosphere__clouds {
+  translate: var(--sky-x, 0px) var(--sky-y, 0px);
+}
+#accueil .hero-atmosphere__clouds--far {
+  translate: calc(var(--sky-x, 0px) * .45) calc(var(--sky-y, 0px) * .45);
+}
+#accueil .hero-atmosphere::after {
+  content: "";
+  position: absolute;
+  width: clamp(220px, 32vw, 480px);
+  aspect-ratio: 1;
+  left: 0;
+  top: 0;
+  transform: translate3d(var(--sky-light-x, 0px), var(--sky-light-y, 0px), 0) translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(226,247,255,.24), rgba(186,229,255,.1) 32%, transparent 68%);
+  opacity: var(--sky-light-alpha, 0);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  #accueil .hero-atmosphere::after { display: none; }
+  #accueil .hero-atmosphere__clouds { translate: none; }
+}

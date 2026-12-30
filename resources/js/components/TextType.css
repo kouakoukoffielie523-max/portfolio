@@ -1,0 +1,7 @@
+.text-type { display: inline-grid; max-width: 100%; }
+.text-type__reserve, .text-type__visible { grid-area: 1 / 1; min-width: 0; }
+.text-type__reserve { visibility: hidden; }
+.text-type__cursor { display: inline-block; font-weight: inherit; animation: text-type-blink var(--cursor-blink, .5s) step-end infinite alternate; }
+.text-type__cursor--glide { transition: color .15s ease; }
+@keyframes text-type-blink { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .text-type__cursor { animation: none; } }

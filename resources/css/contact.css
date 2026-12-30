@@ -1,0 +1,79 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans-400.woff2") format("woff2");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans-600.woff2") format("woff2");
+  font-style: normal; font-weight: 600; font-display: swap;
+}
+#contact {
+  position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box;
+  padding: clamp(64px, 9vw, 140px) clamp(22px, 8vw, 128px);
+  background: radial-gradient(ellipse at 88% 20%, #285b9c, transparent 46%),
+              linear-gradient(125deg, #0c203b, #15365b 65%, #193f70);
+  color: #fff; font-family: "Instrument Sans", "Segoe UI", Arial, sans-serif;
+}
+#contact::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: clamp(240px, 36vw, 560px); aspect-ratio: 1; right: -10%; bottom: -65%;
+  border-radius: 50%; border: 1px solid #b6d9ff55;
+  box-shadow: 0 0 70px #5299ff44, inset 0 0 55px #8cc9ff33;
+  animation: contact-glow 8s ease-in-out infinite alternate;
+}
+.contact-callout { display: flex; justify-content: space-between; align-items: center; gap: 28px; }
+.contact-callout__copy { max-width: 720px; }
+#contact h2, .contact-page h1 {
+  margin: 0; font-size: clamp(2.5rem, 5.5vw, 5.5rem); font-weight: 600;
+  line-height: 1.04; letter-spacing: -.06em;
+}
+#contact p { margin: 18px 0 0; color: #d0e3fa; max-width: 52ch; font-size: clamp(1rem, 1.5vw, 1.35rem); line-height: 1.6; }
+.contact-callout__button, .contact-submit {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 15px 26px; border: 1px solid #cde5ff; border-radius: 999px;
+  background: #d8ecff; color: #102b4c; font: 600 1rem/1.3 "Instrument Sans", "Segoe UI", Arial, sans-serif;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background .2s ease, transform .2s ease;
+}
+.contact-callout__button:hover, .contact-submit:hover { background: #fff; transform: translateY(-2px); }
+.contact-callout__button:focus-visible, .contact-submit:focus-visible { outline: 2px solid #7dbdff; outline-offset: 4px; }
+@keyframes contact-glow { to { transform: translate(-5%, -5%) scale(1.08); opacity: .7; } }
+
+.contact-page {
+  margin: 0; min-height: 100vh; box-sizing: border-box;
+  background: linear-gradient(145deg, #edf5ff, #f8faff);
+  color: #15263a; font-family: "Instrument Sans", "Segoe UI", Arial, sans-serif;
+  padding: clamp(24px, 5vw, 72px) 20px;
+}
+.contact-page *, .contact-page *::before, .contact-page *::after { box-sizing: border-box; }
+.contact-page__inner { max-width: 760px; margin: 0 auto; }
+.contact-page__back { color: #265781; text-decoration: none; display: inline-block; margin-bottom: 28px; }
+.contact-page__back:hover { text-decoration: underline; }
+.contact-page h1 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
+.contact-page__intro { color: #465a71; line-height: 1.6; margin: 14px 0 28px; }
+.contact-form {
+  background: #fff; border: 1px solid #d5e3f2; border-radius: 22px;
+  padding: clamp(20px, 4vw, 42px); box-shadow: 0 12px 36px #193f7010;
+}
+.contact-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.contact-form__field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; min-width: 0; }
+.contact-form__field label { font-weight: 600; font-size: .95rem; }
+.contact-form__field input, .contact-form__field textarea {
+  width: 100%; border: 1px solid #bccfe2; border-radius: 12px; padding: 12px 14px;
+  background: #f8fbff; color: #15263a; font: inherit;
+}
+.contact-form__field textarea { min-height: 150px; resize: vertical; }
+.contact-form__field input:focus, .contact-form__field textarea:focus { outline: 2px solid #397fc5; outline-offset: 1px; }
+.contact-submit { background: #174875; color: #fff; border-color: #174875; }
+.contact-submit:hover { background: #205d96; }
+.contact-notice { padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; background: #e4f4ec; color: #215f3c; }
+.contact-notice--error { background: #fff0ee; color: #903b32; }
+@media (max-width: 640px) {
+  .contact-callout { align-items: flex-start; flex-direction: column; }
+  .contact-form__row { grid-template-columns: 1fr; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #contact::before { animation: none; }
+  .contact-callout__button, .contact-submit { transition: none; }
+}

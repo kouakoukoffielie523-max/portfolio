@@ -1,0 +1,53 @@
+.crystalized-ball {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+#accueil.hero-crystal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
+    align-items: center;
+    gap: 24px;
+    min-height: 420px;
+    text-align: left;
+}
+.hero-crystal-art {
+    position: relative;
+    width: 100%;
+    height: clamp(280px, 36vw, 460px);
+    overflow: hidden;
+    background: radial-gradient(ellipse at center, #b112452b, transparent 68%);
+}
+.hero-crystal-art:not(:has(canvas))::before {
+    content: "";
+    position: absolute;
+    width: 65%;
+    aspect-ratio: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffd0dc, #b11245 32%, #650d2b 61%, #260d1a 75%);
+    box-shadow: 0 0 40px #b1124570;
+}
+@media (max-width: 760px) {
+    #accueil.hero-crystal {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        min-height: auto;
+    }
+    .hero-crystal-art { height: 290px; }
+}
+#accueil.hero-crystal {
+    padding: clamp(24px, 5vw, 72px);
+    border-radius: 24px;
+    background: radial-gradient(ellipse at 78% 48%, #481429, #24101f 55%, #100b14 100%);
+    color: #fff1f4;
+}
+.hero-crystal-copy h1 {
+    font-size: clamp(2rem, 4.5vw, 4rem);
+    line-height: 1.12;
+    margin: 0 0 18px;
+}
+.hero-crystal-copy p { color: #e5c5d0; }

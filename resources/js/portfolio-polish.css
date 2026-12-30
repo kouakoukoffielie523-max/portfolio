@@ -1,0 +1,67 @@
+:root {
+  --ink: #15263a;
+  --muted: #42576c;
+  --gutter: clamp(22px, 7vw, 112px);
+}
+html { scroll-padding-top: 12px; }
+body { margin: 0; font-family: "Instrument Sans", "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.portfolio-header .gooey-nav--framed {
+  --gn-frame: rgba(17, 38, 62, .88) !important;
+  --gn-muted: #e4f0ff !important;
+  --gn-ink: #fff !important;
+  --gn-frame-shadow: 0 8px 24px #0b203c30 !important;
+  box-shadow: 0 8px 24px #0b203c30, inset 0 0 0 1px #cbe5ff38;
+}
+.portfolio-header .header-action-secondary {
+  background: #17324e; color: #f2f8ff; border-color: #91b5d76b;
+}
+#accueil.hero-grid { padding-inline: var(--gutter); }
+#accueil.hero-grid .hero-identity { width: min(34%, 470px); }
+#accueil.hero-grid .hero-identity h1, #accueil.hero-grid .hero-identity h2 {
+  font-size: clamp(2rem, 4.2vw, 4.6rem);
+  font-weight: 600; line-height: 1.03; letter-spacing: -.055em;
+  text-shadow: 0 2px 20px #08162ddd;
+}
+.hero-eyebrow {
+  display: block; margin-bottom: 14px; font-size: clamp(.75rem, 1.05vw, 1rem);
+  font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: #d8eaff; text-shadow: 0 1px 8px #08162d;
+}
+#accueil.hero-grid .hero-grid__shade {
+  background: linear-gradient(90deg, #0b172bd9, #0b172b55 48%, #0b172bc4),
+    linear-gradient(0deg, #0b172ba8, transparent 36%, transparent 72%, #0b172b70);
+}
+#accueil.hero-grid .hero-contact a {
+  min-height: 48px; padding: 13px 30px; background: #16324ec9;
+  border-color: #b6dcff; box-shadow: 0 6px 22px #08182e45;
+  transition: background .2s, transform .2s;
+}
+#accueil.hero-grid .hero-contact a:hover { background: #244d73; transform: translateY(-2px); }
+#apropos, #competences, #projets, #contact { padding-inline: var(--gutter); }
+#apropos { background: #edf3f9; }
+#apropos::before { background: radial-gradient(circle, #8dc5f354, transparent 68%); animation: none; }
+#apropos::after { background: radial-gradient(circle at 60% 65%, #b5d9ff44, transparent 65%); }
+#competences .skills-heading h2, .projects-heading h2, #contact h2 {
+  letter-spacing: -.055em;
+}
+#competences .skills-loop-wrap { border-color: #d8e4ef; }
+#projets { background: linear-gradient(150deg, #f6f9fd, #e8f1fb); }
+#projets .folder-float__front { background: linear-gradient(145deg, #548be6, #315dba 65%, #294b94); }
+#projets .folder-float__back { background: linear-gradient(145deg, #224375, #284b8c); }
+#contact { background: radial-gradient(ellipse at 88% 20%, #285b9c, transparent 46%), linear-gradient(125deg, #0c203b, #15365b 65%, #193f70); }
+.portfolio-footer { padding-inline: var(--gutter); }
+:focus-visible { outline: 2px solid #4b9fe8; outline-offset: 4px; }
+@media (max-width: 760px) {
+  #accueil.hero-grid { gap: 12px; padding-inline: 20px; }
+  #accueil.hero-grid .hero-identity { width: calc(50% - 6px); }
+  #accueil.hero-grid .hero-identity h1, #accueil.hero-grid .hero-identity h2 {
+    font-size: clamp(1.35rem, 6.2vw, 2.5rem); overflow-wrap: normal;
+  }
+  .hero-eyebrow { font-size: clamp(.62rem, 2.5vw, .85rem); letter-spacing: .07em; margin-bottom: 9px; }
+  .card-nav__panel { background: #142b46f5 !important; }
+  .card-nav__card { background: linear-gradient(145deg, #254b70, #17334f) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #accueil.hero-grid .hero-contact a { transition: none; }
+  #accueil.hero-grid .hero-contact a:hover { transform: none; }
+}
