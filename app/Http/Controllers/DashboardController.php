@@ -26,7 +26,8 @@ class DashboardController extends Controller
 
         if (!in_array($messageId, $hiddenIds, true)) {
             $hiddenIds[] = $messageId;
-            Storage::disk('local')->put('dashboard-removed-messages.json', json_encode($hiddenIds));
+            Storage::disk(config('filesystems.dashboard_state_disk', 'local'))
+                ->put('dashboard-removed-messages.json', json_encode($hiddenIds));
         }
 
         return redirect()->route('dashboard')->with('success', 'Message supprimé.');
@@ -34,7 +35,7 @@ class DashboardController extends Controller
 
     private function dashboardRemovedMessageIds(): array
     {
-        $disk = Storage::disk('local');
+        $disk = Storage::disk(config('filesystems.dashboard_state_disk', 'local'));
         $path = 'dashboard-removed-messages.json';
 
         if (!$disk->exists($path)) {

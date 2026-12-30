@@ -86,7 +86,7 @@
                     <article class="project-card" data-project-title="{{ $project->title }}">
                         @if($project->image)
                             <div class="project-card__visual">
-                                <img src="{{ asset('storage/' . $project->image) }}" alt="{{ $project->title }}" loading="lazy" decoding="async">
+                                <img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.project_disk', 'public'))->url($project->image) }}" alt="{{ $project->title }}" loading="lazy" decoding="async">
                             </div>
                         @else
                             <div class="project-card__visual project-card__placeholder" aria-hidden="true">

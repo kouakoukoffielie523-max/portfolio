@@ -22,7 +22,7 @@ class ProjectController extends Controller
         ]);
 
         $data['image'] = $request->hasFile('image')
-            ? $request->file('image')->store('projects', 'public')
+            ? $request->file('image')->store('projects', config('filesystems.project_disk', 'public'))
             : null;
 
         Project::create($data);

@@ -60,6 +60,35 @@ return [
             'report' => false,
         ],
 
+        // R2 public bucket for portfolio images. R2 controls public access at
+        // the bucket/domain level, so do not send an S3 object ACL here.
+        'r2-public' => [
+            'driver' => 's3',
+            'key' => env('AWS_ACCESS_KEY_ID'),
+            'secret' => env('AWS_SECRET_ACCESS_KEY'),
+            'region' => env('AWS_DEFAULT_REGION', 'auto'),
+            'bucket' => env('AWS_BUCKET'),
+            'url' => env('AWS_URL'),
+            'endpoint' => env('AWS_ENDPOINT'),
+            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', true),
+            'throw' => true,
+            'report' => false,
+        ],
+
+        // Separate private bucket for IDs hidden from the dashboard. This
+        // keeps the user-requested soft-delete state outside the SQL database.
+        'r2-private' => [
+            'driver' => 's3',
+            'key' => env('AWS_ACCESS_KEY_ID'),
+            'secret' => env('AWS_SECRET_ACCESS_KEY'),
+            'region' => env('AWS_DEFAULT_REGION', 'auto'),
+            'bucket' => env('AWS_PRIVATE_BUCKET'),
+            'endpoint' => env('AWS_ENDPOINT'),
+            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', true),
+            'throw' => true,
+            'report' => false,
+        ],
+
     ],
 
     /*
@@ -76,5 +105,10 @@ return [
     'links' => [
         public_path('storage') => storage_path('app/public'),
     ],
+
+    // Keep uploaded projects on durable object storage in production. The local
+    // public disk remains the default for local development.
+    'project_disk' => env('PROJECT_DISK', 'public'),
+    'dashboard_state_disk' => env('DASHBOARD_STATE_DISK', 'local'),
 
 ];
