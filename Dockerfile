@@ -24,9 +24,8 @@ FROM php-base AS runtime
 COPY --from=dependencies --chown=www-data:www-data /app /app
 COPY --from=frontend --chown=www-data:www-data /app/public/build /app/public/build
 COPY --chown=www-data:www-data Caddyfile /etc/frankenphp/Caddyfile
-RUN setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp \
-    && chown -R www-data:www-data /config/caddy /data/caddy /app/storage /app/bootstrap/cache
-ENV PORT=80 \
+RUN chown -R www-data:www-data /config/caddy /data/caddy /app/storage /app/bootstrap/cache
+ENV PORT=10000 \
     APP_ENV=production \
     APP_DEBUG=false \
     DB_SSLMODE=require \
