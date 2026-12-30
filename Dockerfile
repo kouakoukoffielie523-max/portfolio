@@ -24,7 +24,8 @@ FROM php-base AS runtime
 COPY --from=dependencies --chown=www-data:www-data /app /app
 COPY --from=frontend --chown=www-data:www-data /app/public/build /app/public/build
 COPY --chown=www-data:www-data Caddyfile /etc/frankenphp/Caddyfile
-RUN chown -R www-data:www-data /config/caddy /data/caddy /app/storage /app/bootstrap/cache
+RUN setcap -r /usr/local/bin/frankenphp 2>/dev/null || true \
+    && chown -R www-data:www-data /config/caddy /data/caddy /app/storage /app/bootstrap/cache
 ENV PORT=10000 \
     APP_ENV=production \
     APP_DEBUG=false \
