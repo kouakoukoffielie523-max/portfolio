@@ -1,0 +1,116 @@
+/* Présentation de l’accueil */
+#accueil.hero-crystal,
+#accueil.hero-crystal.gloss-ready {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--portfolio-nav-height, 76px) + 24px) clamp(24px, 5vw, 80px) 120px;
+}
+#accueil .hero-identity {
+  position: relative;
+  z-index: 2;
+  width: min(24%, 340px);
+  color: #fff;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  text-shadow: 0 2px 14px rgba(0, 38, 91, .55);
+}
+#accueil .hero-identity p { margin: 0 0 12px; font-size: clamp(1rem, 1.5vw, 1.3rem); }
+#accueil .hero-identity h1,
+#accueil .hero-identity h2 {
+  color: inherit;
+  font-size: clamp(1.65rem, 3vw, 3.2rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  margin: 0;
+}
+#accueil .hero-identity--motion { text-align: right; }
+#accueil.hero-crystal.gloss-ready .portfolio-gloss-scene { width: min(44%, 700px); }
+#accueil.hero-crystal .hero-contact {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: clamp(24px, 5vh, 64px);
+  translate: -50% 0;
+  margin: 0;
+}
+#accueil .hero-contact .header-action-primary {
+  padding: 16px 34px;
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  #accueil.hero-crystal,
+  #accueil.hero-crystal.gloss-ready {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    align-items: start;
+    gap: 12px;
+    padding: calc(var(--portfolio-nav-height, 82px) + 30px) 18px 350px;
+    min-height: 100svh;
+  }
+  #accueil .hero-identity { width: auto; }
+  #accueil .hero-identity h1, #accueil .hero-identity h2 { font-size: clamp(1.35rem, 5.2vw, 2.2rem); }
+  #accueil .hero-identity p { font-size: .9rem; }
+  #accueil.hero-crystal.gloss-ready .portfolio-gloss-scene {
+    top: auto;
+    bottom: 90px;
+    width: 100%;
+    height: 250px;
+  }
+  #accueil.hero-crystal .hero-contact { bottom: 24px; }
+}
+
+#accueil.hero-crystal .hero-contact .header-action-primary {
+  background: rgba(255, 140, 190, .30);
+  border-color: rgba(255, 213, 232, .9);
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+#accueil.hero-crystal .hero-contact .header-action-primary:hover {
+  background: rgba(255, 140, 190, .48);
+}
+/* Sur mobile, conserver la composition gauche, centre, droite */
+@media (max-width: 760px) {
+  #accueil.hero-crystal,
+  #accueil.hero-crystal.gloss-ready {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    min-height: 100svh;
+    padding: calc(var(--portfolio-nav-height, 82px) + 16px) 12px 90px;
+  }
+  #accueil .hero-identity {
+    width: 28%;
+    min-width: 0;
+    flex: 0 0 28%;
+  }
+  #accueil .hero-identity h1,
+  #accueil .hero-identity h2 {
+    font-size: clamp(.82rem, 4vw, 1.6rem);
+    line-height: 1.16;
+    letter-spacing: -.025em;
+  }
+  #accueil .hero-identity p {
+    font-size: clamp(.67rem, 2.8vw, 1rem);
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+  #accueil.hero-crystal.gloss-ready .portfolio-gloss-scene {
+    top: 50%;
+    bottom: auto;
+    width: 42%;
+    height: clamp(170px, 43vw, 320px);
+    translate: -50% calc(-50% + var(--scroll-drift, 0px));
+  }
+  #accueil.hero-crystal .hero-contact { bottom: 24px; }
+  #accueil .hero-contact .header-action-primary { padding: 13px 28px; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  #accueil.hero-crystal.gloss-ready .portfolio-gloss-scene { translate: -50% -50%; }
+}

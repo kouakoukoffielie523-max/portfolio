@@ -1,0 +1,102 @@
+/* Ciel bleu de l'accueil */
+#accueil.hero-crystal,
+#accueil.hero-crystal.gloss-ready {
+  background-color: #168bdf;
+  background-image: linear-gradient(90deg, rgba(4, 48, 112, .62), rgba(4, 62, 129, .19) 48%, transparent 78%),
+    url('../images/accueil-ciel.svg'),
+    linear-gradient(170deg, #0860b9, #168bdf 45%, #a7ddf5);
+  background-size: cover, cover, cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+#accueil.hero-crystal.gloss-ready::before {
+  background: radial-gradient(ellipse at 85% 20%, #ffffff55, transparent 55%);
+}
+#accueil.hero-crystal .hero-crystal-copy h1,
+#accueil.hero-crystal .hero-crystal-copy p {
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(0, 38, 91, .55);
+}
+
+/* Navigation et contact assortis au ciel */
+.portfolio-header .gooey-nav--framed {
+  --gn-frame: rgba(9, 48, 91, .78);
+  --gn-frame-edge: rgba(218, 242, 255, .55);
+  --gn-frame-highlight: rgba(255, 255, 255, .36);
+  --gn-frame-shadow: 0 8px 24px rgba(5, 44, 92, .2);
+  --gn-muted: #d9edff;
+  --gn-ink: #ffffff;
+}
+.portfolio-header .header-action-secondary,
+.card-nav__logo {
+  background: rgba(9, 48, 91, .78);
+  color: #f4fbff;
+  border-color: rgba(218, 242, 255, .55);
+}
+.hero-contact .header-action-primary {
+  background: linear-gradient(135deg, #0756a5, #117ac6);
+  color: #ffffff;
+  border-color: #b9e4ff;
+  box-shadow: 0 6px 18px rgba(5, 54, 112, .22);
+}
+.hero-contact .header-action-primary:hover { background: #064d95; }
+@media (max-width: 760px) {
+  .card-nav__panel { background: rgba(9, 48, 91, .94); }
+  .card-nav__card { background: linear-gradient(145deg, #175e9f, #103c70); }
+}
+#accueil.gloss-ready .portfolio-gloss-scene { animation-duration: .45s; }
+/* Bouton transparent et navigation bleu ciel */
+.hero-contact .header-action-primary,
+.hero-contact .header-action-primary:hover {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(218, 243, 255, .85);
+  box-shadow: none;
+  text-shadow: 0 1px 8px rgba(0, 38, 91, .6);
+}
+.hero-contact .header-action-primary:hover {
+  background: rgba(154, 217, 255, .18);
+}
+.portfolio-header .gooey-nav__item[data-active] .gooey-nav__link {
+  color: #103650;
+}
+.portfolio-header .gooey-nav__link:focus-visible {
+  outline-color: #9ad9ff;
+}
+/* Aucun disque de remplacement pendant le chargement 3D */
+#accueil.hero-crystal .hero-crystal-art {
+  display: none;
+}
+/* Apparition après le premier rendu 3D */
+#accueil.gloss-ready .portfolio-gloss-scene {
+  animation: none;
+  transform: none;
+  opacity: 0;
+  transition: opacity .2s ease-out;
+}
+#accueil.gloss-ready.gloss-visible .portfolio-gloss-scene {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  #accueil.gloss-ready .portfolio-gloss-scene { transition: none; }
+}
+/* Le ciel et la scène apparaissent ensemble */
+#accueil.hero-crystal.gloss-loading {
+  background-image: linear-gradient(155deg, #0758a6, #168bdf 55%, #a7ddf5);
+}
+#accueil.hero-crystal.gloss-loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(4, 48, 112, .62), rgba(4, 62, 129, .19) 48%, transparent 78%) center / cover,
+    url('../images/accueil-ciel.svg') center / cover;
+  opacity: 0;
+  transition: opacity .2s ease-out;
+}
+#accueil.hero-crystal.gloss-loading.gloss-visible::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  #accueil.hero-crystal.gloss-loading::after { transition: none; }
+}

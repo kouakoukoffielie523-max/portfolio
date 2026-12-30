@@ -1,0 +1,6 @@
+.elastic-mesh { position: relative; display: block; cursor: grab; }
+.elastic-mesh:active { cursor: grabbing; }
+.elastic-mesh__text { display: block; }
+.elastic-mesh__canvas { display: none; pointer-events: none; position: absolute; left: -14px; top: -14px; width: calc(100% + 28px); height: calc(100% + 28px); }
+.elastic-ready .elastic-mesh__text { visibility: hidden; }
+.elastic-ready .elastic-mesh__canvas { display: block; }

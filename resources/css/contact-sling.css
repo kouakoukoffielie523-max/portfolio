@@ -1,0 +1,27 @@
+.contact-submit-row { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
+.contact-submit-row__label { color: #e0f0ff; font-size: .95rem; font-weight: 600; }
+.sling-button { position: relative; display: inline-block; width: 56px; height: 56px; flex: 0 0 56px; }
+.sling-button__fx { position: absolute; width: 84px; height: 84px; left: -14px; top: -14px; overflow: visible; pointer-events: none; }
+.sling-button__well { fill: #102e4c; stroke: #91c7f1; stroke-width: 1; }
+.sling-button__band { fill: none; stroke: #95d2ff; stroke-width: 3; stroke-linecap: round; opacity: 0; }
+.sling-button__arc { fill: none; stroke: #b8e1ff; stroke-width: 3; stroke-linecap: round; opacity: 0; }
+.contact-page .sling-button__pad {
+  position: relative; display: grid; place-items: center; width: 56px; height: 56px;
+  padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: grab;
+  touch-action: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.sling-button__face {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(145deg, #e1f3ff, #9ed2ff); color: #123653;
+  box-shadow: inset 0 1px 0 #fff, 0 3px 10px #09253c60;
+}
+.sling-button__face svg { width: 23px; height: 23px; pointer-events: none; }
+.sling-button[data-held] .sling-button__pad { cursor: grabbing; }
+.sling-button[data-armed] .sling-button__face { background: #c3e7ff; }
+.sling-button__dot { position: absolute; left: 25px; top: 25px; width: 7px; height: 7px; border-radius: 50%; background: #b8e1ff; pointer-events: none; }
+.contact-page .sling-button__pad:focus-visible { outline: 2px solid #b8e1ff; outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) {
+  .sling-button__face { transform: none !important; transition: none !important; }
+}
+
+.sling-button__particles { position: absolute; inset: 0; pointer-events: none; }

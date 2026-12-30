@@ -1,0 +1,45 @@
+/* Accueil sans décor ni animation */
+#accueil.hero-static {
+  position: relative; box-sizing: border-box; display: flex;
+  align-items: center; justify-content: space-between; gap: 20px;
+  min-height: 100vh; min-height: 100svh;
+  padding: calc(var(--portfolio-nav-height, 76px) + 24px) clamp(24px, 5vw, 80px) 100px;
+  background: none; color: #15263a;
+  font-family: "Instrument Sans", "Segoe UI", Arial, sans-serif;
+}
+#accueil .hero-identity { width: min(28%, 380px); min-width: 0; }
+#accueil .hero-identity h1, #accueil .hero-identity h2 {
+  margin: 0; color: inherit; font-size: clamp(1.65rem, 3.5vw, 3.5rem);
+  font-weight: 600; line-height: 1.12; letter-spacing: -.045em; text-shadow: none;
+}
+#accueil .hero-identity--motion { text-align: right; }
+#accueil .hero-contact {
+  position: absolute; left: 50%; bottom: clamp(24px, 5vh, 64px); transform: translateX(-50%);
+}
+#accueil .hero-contact a {
+  display: inline-flex; align-items: center; justify-content: center; padding: 13px 26px;
+  border: 1px solid #315d8c; border-radius: 999px; color: #173a5d; background: transparent;
+  font-size: 1rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+#accueil .hero-contact a:focus-visible { outline: 2px solid #315d8c; outline-offset: 4px; }
+@media (max-width: 760px) {
+  #accueil.hero-static { padding-inline: 18px; }
+  #accueil .hero-identity { width: 32%; }
+  #accueil .hero-identity h1, #accueil .hero-identity h2 { font-size: clamp(1rem, 4.5vw, 1.8rem); }
+}
+
+
+#accueil.hero-grid { background: #111629; isolation: isolate; overflow: hidden; color: #fff; }
+.hero-grid__motion, .hero-grid__shade { position: absolute; inset: 0; pointer-events: none; }
+.hero-grid__motion { z-index: 0; }
+.hero-grid__shade {
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(9,15,32,.64), rgba(9,15,32,.24) 45%, rgba(9,15,32,.55)),
+              linear-gradient(0deg, rgba(9,15,32,.62), transparent 32%, transparent 75%, rgba(9,15,32,.3));
+}
+#accueil.hero-grid .hero-identity, #accueil.hero-grid .hero-contact { z-index: 2; }
+#accueil.hero-grid .hero-identity h1, #accueil.hero-grid .hero-identity h2 {
+  color: #fff; text-shadow: 0 2px 18px #080c23aa;
+}
+#accueil.hero-grid .hero-contact a { color: #fff; border-color: #c6e5ff; background: #142847bb; }
+#accueil.hero-grid .hero-contact a:hover { background: #23486e; }

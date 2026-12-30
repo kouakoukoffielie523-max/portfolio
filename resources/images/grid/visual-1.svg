@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10152e"/><stop offset="1" stop-color="#3d398d"/></linearGradient>
+<linearGradient id="accent" x2=".9" y2="1"><stop stop-color="#9d8cff"/><stop offset="1" stop-color="#5be7ff"/></linearGradient>
+<radialGradient id="orb" cx=".3" cy=".22" r=".8"><stop stop-color="#fff"/><stop offset=".18" stop-color="#5be7ff"/><stop offset=".52" stop-color="#9d8cff"/><stop offset=".78" stop-color="#3d398d"/><stop offset="1" stop-color="#10152e"/></radialGradient>
+<filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.6"><feGaussianBlur stdDeviation="12"/></filter>
+</defs><rect width="640" height="420" fill="url(#bg)"/><g opacity=".18" stroke="#5be7ff" fill="none"><path d="M-100 420L160 0"/><path d="M-42 420L218 0"/><path d="M16 420L276 0"/><path d="M74 420L334 0"/><path d="M132 420L392 0"/><path d="M190 420L450 0"/><path d="M248 420L508 0"/><path d="M306 420L566 0"/><path d="M364 420L624 0"/><path d="M422 420L682 0"/><path d="M480 420L740 0"/><path d="M538 420L798 0"/><path d="M596 420L856 0"/></g>
+<ellipse cx="400" cy="344" rx="158" ry="25" fill="#080818" opacity=".6" filter="url(#shadow)"/>
+<g transform="translate(398 204) rotate(-24)"><ellipse rx="110" ry="115" fill="url(#orb)"/><ellipse rx="58" ry="111" fill="none" stroke="#5be7ff" stroke-opacity=".35" stroke-width="2"/><ellipse rx="89" ry="111" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2"/></g>
+<g fill="#fff" font-family="Arial,sans-serif"><text x="32" y="45" font-size="13" font-weight="bold" letter-spacing="2">NOVA STUDIO</text><text x="34" y="184" font-size="38" font-weight="bold">Digital</text><text x="34" y="225" font-size="38" font-weight="bold">Form</text><text x="36" y="254" font-size="11" opacity=".72">Creative exploration / 01</text></g>
+<rect x="34" y="284" width="92" height="27" rx="14" fill="#9d8cff"/><path d="M54 297h50" stroke="#10152e" stroke-width="3" stroke-linecap="round"/></svg>
