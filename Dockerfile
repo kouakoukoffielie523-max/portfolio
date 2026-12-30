@@ -9,7 +9,7 @@ RUN npm run build
 
 FROM dunglas/frankenphp:1-php8.4-bookworm AS php-base
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
-    && install-php-extensions intl pdo_mysql zip
+    && install-php-extensions intl pdo_mysql pdo_pgsql zip
 WORKDIR /app
 
 FROM php-base AS dependencies
@@ -29,6 +29,7 @@ RUN setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp \
 ENV PORT=80 \
     APP_ENV=production \
     APP_DEBUG=false \
+    DB_SSLMODE=require \
     LOG_CHANNEL=stderr
 USER www-data
-CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
+CMD ["sh", "-c", "php artisan migrate --force && exec frankenphp run --config /etc/frankenphp/Caddyfile"]
