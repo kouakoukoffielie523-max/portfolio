@@ -7,6 +7,25 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProjectController;
 use App\Models\Project;
 
+Route::get('/robots.txt', function () {
+    $robots = implode("\n", [
+        'User-agent: *',
+        'Allow: /',
+        'Sitemap: '.url('/sitemap.xml'),
+        '',
+    ]);
+
+    return response($robots, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+})->name('robots');
+
+Route::get('/sitemap.xml', function () {
+    $urls = [url('/'), route('contact.create')];
+
+    return response()
+        ->view('sitemap', compact('urls'))
+        ->header('Content-Type', 'application/xml; charset=UTF-8');
+})->name('sitemap');
+
 Route::get('/contact', [ContactController::class, 'create'])
     ->name('contact.create');
 

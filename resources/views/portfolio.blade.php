@@ -3,6 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Kouakou Koffi Elie">
+    <meta name="description" content="Portfolio de Kouakou Koffi Elie, développeur web Full Stack et motion designer à Yamoussoukro. Découvrez ses projets, ses compétences et son univers créatif.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#111629">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="canonical" href="{{ url('/') }}">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Portfolio de Kouakou Koffi Elie">
+    <meta property="og:title" content="Kouakou Koffi Elie — Développeur Web Full Stack &amp; Motion Designer">
+    <meta property="og:description" content="Découvrez les projets et compétences de Kouakou Koffi Elie, développeur web Full Stack et motion designer à Yamoussoukro.">
+    <meta property="og:url" content="{{ url('/') }}">
+    <meta property="og:image" content="{{ asset('images/about-portrait.png') }}">
+    <meta property="og:image:alt" content="Portrait de Kouakou Koffi Elie">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kouakou Koffi Elie — Développeur Web Full Stack &amp; Motion Designer">
+    <meta name="twitter:description" content="Découvrez ses projets, ses compétences et son univers créatif.">
+    <meta name="twitter:image" content="{{ asset('images/about-portrait.png') }}">
+    @php
+        $portfolioStructuredData = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Person',
+            'name' => 'Kouakou Koffi Elie',
+            'url' => url('/'),
+            'image' => asset('images/about-portrait.png'),
+            'jobTitle' => 'Développeur web Full Stack et motion designer',
+            'description' => 'Développeur web Full Stack et motion designer à Yamoussoukro, passionné par Laravel, JavaScript et la création numérique.',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'addressLocality' => 'Yamoussoukro',
+                'addressCountry' => 'CI',
+            ],
+            'knowsAbout' => ['PHP', 'Laravel', 'JavaScript', 'Développement web', 'Motion design', 'Modélisation 3D'],
+        ];
+    @endphp
+    <script type="application/ld+json">@json($portfolioStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)</script>
     <style>
         body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #edf3f9; color: #15263a; }
         #accueil.hero-grid { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 100px clamp(20px, 7vw, 112px); background: #111629; color: white; }
@@ -17,7 +53,7 @@
     </style>
     @viteReactRefresh
     @vite(['resources/css/portfolio-entry.css', 'resources/js/app.js', 'resources/css/contact.css'])
-    <title>Mon Portfolio</title>
+    <title>Kouakou Koffi Elie — Développeur Web Full Stack &amp; Motion Designer</title>
 </head>
 <body>
         <header class="portfolio-header"><div class="mobile-card-nav" data-mobile-card-nav data-contact="{{ route('contact.create') }}" data-admin="{{ route('login') }}"></div>

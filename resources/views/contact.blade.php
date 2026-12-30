@@ -3,10 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Contactez Kouakou Koffi Elie pour parler d’un projet web, d’une collaboration ou de motion design.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="canonical" href="{{ route('contact.create') }}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Me contacter — Kouakou Koffi Elie">
+    <meta property="og:description" content="Échangeons sur votre projet web ou créatif.">
+    <meta property="og:url" content="{{ route('contact.create') }}">
     @viteReactRefresh
     @vite(['resources/css/contact.css', 'resources/css/contact-scene.css', 'resources/css/contact-lightfall.css'])
     @vite(['resources/js/contact-sling.jsx', 'resources/js/contact-aero.jsx'])
-    <title>Me contacter - Portfolio</title>
+    <title>Me contacter — Kouakou Koffi Elie</title>
 </head>
 <body class="contact-page">
     <main class="contact-page__inner">
