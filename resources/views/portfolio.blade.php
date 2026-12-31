@@ -56,7 +56,7 @@
     <title>Kouakou Koffi Elie — Développeur Web Full Stack &amp; Motion Designer</title>
 </head>
 <body>
-        <header class="portfolio-header"><div class="mobile-card-nav" data-mobile-card-nav data-contact="{{ route('contact.create') }}" data-admin="{{ route('login') }}"></div>
+        <header class="portfolio-header"><div class="mobile-card-nav" data-mobile-card-nav data-contact="{{ route('contact.create') }}"></div>
         <div data-gooey-nav>
             <nav aria-label="Navigation principale">
                 <a href="#accueil">Accueil</a>
@@ -64,9 +64,6 @@
                 <a href="#competences">Compétences</a>
                 <a href="#projets">Projets</a>
             </nav>
-        </div>
-        <div class="header-actions header-actions-right">
-            <a class="header-action header-action-secondary" href="{{ route('login') }}">Espace admin</a>
         </div>
     </header>
 

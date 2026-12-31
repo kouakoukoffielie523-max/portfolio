@@ -10,5 +10,5 @@ if (target) {
     label: a.textContent.trim(), href: a.getAttribute('href')
   }));
   const items = [{ links }];
-  portfolioRoot(target).render(<CardNav items={items} logo={<span>Espace admin</span>} logoHref={target.dataset.admin} logoAlt="Espace admin" ariaLabel="Navigation mobile" intro={false} />);
+  portfolioRoot(target).render(<CardNav items={items} logo={<span>Portfolio</span>} logoHref="#accueil" logoAlt="Accueil" ariaLabel="Navigation mobile" intro={false} />);
 }
